@@ -1,0 +1,125 @@
+/* LocationSearch.css */
+
+.location-search-wrapper {
+  position: relative;
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.location-input-row {
+  display: flex;
+  align-items: center;
+  background: var(--surface-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 10px;
+  padding: 0 10px;
+  gap: 8px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.location-input-row:focus-within {
+  border-color: var(--primary-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.location-pin-icon {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.location-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 11px 0;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.location-input::placeholder {
+  color: var(--text-muted);
+}
+
+.location-clear-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  transition: color 0.15s, background 0.15s;
+}
+.location-clear-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-color);
+}
+
+.location-mini-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--primary-accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+/* Suggestions dropdown */
+.location-suggestions {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  background: var(--surface-color);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  z-index: 1500;
+  list-style: none;
+  padding: 6px;
+  margin: 0;
+  max-height: 240px;
+  overflow-y: auto;
+}
+
+.suggestion-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: background 0.15s;
+  font-size: 0.84rem;
+  color: var(--text-primary);
+}
+
+.suggestion-item:hover {
+  background: var(--bg-color);
+}
+
+.suggestion-pin {
+  color: var(--primary-accent);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.suggestion-text {
+  line-height: 1.4;
+}
+
+.suggestion-primary {
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.suggestion-secondary {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  margin-top: 1px;
+}

@@ -1,0 +1,344 @@
+/* Sidebar.css — Light theme */
+
+.mode-tag {
+  display: flex; align-items: center; gap: 7px;
+  font-size: 0.78rem; color: var(--text-muted);
+  margin-bottom: 10px;
+  background: var(--bg-color); border-radius: 6px; padding: 5px 9px;
+}
+
+.route-arrow { color: var(--text-muted); flex-shrink: 0; }
+
+.metro-breakdown { margin-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.metro-seg { display: flex; align-items: center; gap: 7px; font-size: 0.78rem; color: var(--text-primary); }
+.metro-seg-label { flex: 1; line-height: 1.3; }
+
+/* empty hint text */
+.empty-hint {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+  margin-top: 4px;
+}
+
+/* stat icon */
+.stat-icon {
+  color: var(--text-muted);
+  margin-bottom: 2px;
+}
+
+.route-place {
+  font-weight: 500;
+  font-size: 0.82rem;
+}
+
+/* ── Panel wrapper ── */
+.sidebar-panel {
+  padding: 20px 20px 0;
+}
+
+.panel-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+/* ── Input group ── */
+.input-group {
+  margin-bottom: 14px;
+}
+.input-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── Action buttons ── */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 18px 0 20px;
+}
+
+.primary-button {
+  background-color: var(--primary-accent);
+  color: #fff;
+  font-weight: 600;
+  font-family: var(--font-body);
+  border: none;
+  border-radius: 8px;
+  height: 42px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background-color 0.2s, opacity 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.primary-button:hover:not(:disabled) { background-color: #1d4ed8; }
+.primary-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.secondary-button {
+  background-color: transparent;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  height: 42px;
+  width: 100%;
+  cursor: pointer;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.secondary-button:hover { background-color: var(--bg-color); border-color: #94a3b8; }
+.secondary-button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Route Info Card ── */
+.route-info-card {
+  background: linear-gradient(135deg, rgba(37,99,235,0.05), rgba(124,58,237,0.04));
+  border: 1px solid rgba(37,99,235,0.2);
+  border-radius: 10px;
+  padding: 16px;
+  margin: 0 20px 16px;
+}
+
+.route-path {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.82rem;
+  color: var(--text-primary);
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+.route-path svg { color: var(--text-muted); }
+
+.route-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.stat-box { display: flex; flex-direction: column; gap: 3px; }
+.stat-label { font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.stat-value { font-size: 1rem; font-weight: 700; color: var(--primary-accent); font-family: var(--font-mono); }
+
+.algo-tag {
+  display: inline-block;
+  margin-top: 12px;
+  background-color: rgba(124,58,237,0.1);
+  color: var(--secondary-accent);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+/* ── Traffic & Closure panels ── */
+.traffic-control-inner,
+.road-closure-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 4px;
+}
+
+.segmented-control {
+  display: flex;
+  background-color: var(--bg-color);
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.segment-btn {
+  flex: 1;
+  padding: 8px 0;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.segment-btn.active { background-color: var(--surface-color); color: var(--text-primary); font-weight: 600; }
+.segment-btn.low.active  { color: var(--success-color); }
+.segment-btn.mod.active  { color: var(--warning-color); }
+.segment-btn.hig.active  { color: #ea580c; }
+.segment-btn.sev.active  { color: var(--danger-color); }
+
+/* Penalties table */
+.penalties-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+.penalties-table th { text-align: left; color: var(--text-muted); padding-bottom: 8px; font-weight: 500; }
+.penalties-table td { padding: 7px 0; border-top: 1px solid var(--border-color); color: var(--text-primary); }
+
+.traffic-badge { padding: 2px 6px; border-radius: 4px; font-size: 0.72rem; font-weight: 500; }
+.traffic-badge.Low      { background: rgba(22,163,74,0.1);  color: var(--success-color); }
+.traffic-badge.Moderate { background: rgba(245,158,11,0.1); color: var(--warning-color); }
+.traffic-badge.High     { background: rgba(234,88,12,0.1);  color: #ea580c; }
+.traffic-badge.Severe   { background: rgba(239,68,68,0.1);  color: var(--danger-color); }
+
+/* Road closure list */
+.closure-list { list-style: none; padding: 0; }
+.closure-item { display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 0; border-top: 1px solid var(--border-color); font-size: 0.82rem; color: var(--danger-color); }
+
+/* ── TrafficPanel ── */
+.traffic-status-box {
+  background: var(--bg-color);
+  border-left: 4px solid #16a34a;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+}
+.traffic-status-row { display: flex; align-items: center; gap: 8px; font-weight: 600; font-size: 0.87rem; }
+.traffic-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+.traffic-label { color: var(--text-primary); }
+.traffic-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 3px; }
+
+.tp-refresh-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--text-muted); padding: 3px; border-radius: 4px;
+  display: flex; align-items: center; transition: color 0.2s, transform 0.2s;
+}
+.tp-refresh-btn:hover { color: var(--primary-accent); }
+.tp-refresh-btn .spin { animation: icon-spin 0.6s linear; }
+@keyframes icon-spin { to { transform: rotate(360deg); } }
+
+.tp-row { margin-bottom: 10px; }
+.tp-toggle-label { display: flex; align-items: center; gap: 8px; font-size: 0.85rem; cursor: pointer; color: var(--text-primary); }
+.tp-checkbox { accent-color: var(--primary-accent); width: 15px; height: 15px; cursor: pointer; }
+
+.tp-section-title { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin: 10px 0 8px; }
+
+.tp-block-btn {
+  display: flex; align-items: center; gap: 7px;
+  width: 100%; padding: 9px 12px;
+  background: var(--bg-color); border: 1.5px dashed var(--border-color);
+  border-radius: 8px; cursor: pointer; font-size: 0.85rem;
+  color: var(--text-primary); transition: all 0.2s;
+}
+.tp-block-btn:hover, .tp-block-btn.active {
+  border-color: var(--danger-color); color: var(--danger-color);
+  background: rgba(239,68,68,0.04);
+}
+.tp-hint { font-size: 0.75rem; color: var(--danger-color); margin-top: 6px; line-height: 1.4; }
+
+.block-list { list-style: none; padding: 0; margin: 8px 0 0; }
+.block-item { display: flex; align-items: center; gap: 7px; padding: 6px 0;
+  border-top: 1px solid var(--border-color); font-size: 0.82rem; }
+.block-name { flex: 1; color: var(--text-primary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.block-remove { background: none; border: none; cursor: pointer; color: var(--text-muted); display: flex; padding: 2px; }
+.block-remove:hover { color: var(--danger-color); }
+
+.hotspot-list { list-style: none; padding: 0; margin: 0; }
+.hotspot-item { display: flex; align-items: center; gap: 7px; padding: 5px 0;
+  border-top: 1px solid var(--border-color); font-size: 0.8rem; }
+.hotspot-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.hotspot-name { flex: 1; color: var(--text-primary); }
+.hotspot-badge { font-size: 0.7rem; font-weight: 600; text-transform: capitalize; }
+
+/* ── Alternative routes panel ── */
+.alt-routes-panel { padding: 0 20px 16px; }
+.alt-routes-title { font-size: 0.72rem; font-weight: 600; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+.alt-route-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: 8px; border: 1.5px solid var(--border-color);
+  margin-bottom: 8px; cursor: pointer; transition: all 0.2s; background: var(--surface-color);
+}
+.alt-route-item.active { border-color: var(--primary-accent); background: rgba(37,99,235,0.04); }
+.alt-route-item:hover:not(.active) { border-color: #94a3b8; background: var(--bg-color); }
+.alt-color-bar { width: 4px; height: 36px; border-radius: 3px; flex-shrink: 0; }
+.alt-route-info { flex: 1; }
+.alt-route-label { font-size: 0.82rem; font-weight: 600; color: var(--text-primary); }
+.alt-route-stats { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+.alt-route-stats strong { color: var(--danger-color); font-weight: 600; }
+
+/* ── Custom Graph Tabs & Panel Styles ── */
+.mode-tabs {
+  display: flex;
+  background: rgba(15, 23, 42, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 8px;
+  padding: 4px;
+  margin-bottom: 16px;
+}
+
+.mode-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.mode-tab.active {
+  background: var(--primary-accent);
+  color: #ffffff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.custom-select {
+  width: 100%;
+  background: var(--bg-color);
+  border: 1.5px solid var(--border-color);
+  border-radius: 6px;
+  color: var(--text-primary);
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+.custom-select:focus {
+  border-color: var(--primary-accent);
+}
+
+.custom-graph-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.panel-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.panel-header-row .panel-title {
+  margin-bottom: 0;
+}
+
+

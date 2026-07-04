@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap');
+
+:root {
+  /* ── Light Theme ── */
+  --bg-color:      #f0f4f8;
+  --surface-color: #ffffff;
+  --border-color:  #d1d9e0;
+
+  --primary-accent:   #2563eb;
+  --secondary-accent: #7c3aed;
+
+  --warning-color: #f59e0b;
+  --danger-color:  #ef4444;
+  --success-color: #16a34a;
+
+  --text-primary: #0f172a;
+  --text-muted:   #64748b;
+
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body:    'Inter', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow: hidden;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg-color); }
+::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+h1, h2, h3, h4, h5, h6 { font-family: var(--font-display); }
+.mono { font-family: var(--font-mono); }
+
+/* ── Route polyline animation ── */
+@keyframes dash-flow {
+  to { stroke-dashoffset: -20; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
