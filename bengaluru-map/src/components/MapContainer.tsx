@@ -19,7 +19,7 @@ L.Icon.Default.mergeOptions({ iconUrl: markerIcon, iconRetinaUrl: markerIcon2x, 
 
 const BENGALURU: [number, number] = [12.9716, 77.5946];
 
-const ROUTE_COLORS = ['#2563eb', '#9333ea', '#16a34a'];
+const ROUTE_COLORS = ['#2563eb', '#64748b', '#94a3b8']; // Blue, Slate, Light Slate
 
 const makePin = (fill: string, letter: string) => {
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="30" height="40" viewBox="0 0 30 40">

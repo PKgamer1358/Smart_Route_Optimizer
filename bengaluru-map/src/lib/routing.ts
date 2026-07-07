@@ -97,6 +97,7 @@ function roadTrafficMult(): number {
   return 1.0;
 }
 
+
 /** Build a metro route result */
 async function buildMetroRoute(from: SelectedLocation, to: SelectedLocation): Promise<OSRMResult> {
   const originCandidates = candidateStations(from.lat, from.lon, 3);
@@ -239,10 +240,9 @@ async function buildMetroRoute(from: SelectedLocation, to: SelectedLocation): Pr
     coords: decodeOSRM(walkFromCoords[0]), color: '#16a34a', durationMin: walkFromMin,
   });
 
-  const metroCoords: [number, number][] = metroRes.path.map((s: MetroStation) => [s.lat, s.lon]);
   const allCoords: [number, number][] = [
     ...decodeOSRM(walkToCoords[0]),
-    ...metroCoords,
+    ...segments.filter(s => s.type === 'metro').flatMap(s => s.coords),
     ...decodeOSRM(walkFromCoords[0]),
   ];
 
